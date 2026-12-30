@@ -1,0 +1,32 @@
+{
+  "name": "@surendranb/astrology-mcp",
+  "version": "0.1.0",
+  "description": "Zero-key Tropical vs Sidereal astrology comparator and learner hub powered by Skyfield (JPL DE421).",
+  "main": "bin/index.js",
+  "bin": {
+    "astrology-mcp": "bin/index.js"
+  },
+  "mcpName": "io.github.surendranb/astrology-mcp",
+  "files": [
+    "bin/index.js"
+  ],
+  "scripts": {
+    "test": "node bin/index.js --help || true"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "astrology-mcp",
+    "ai-agent"
+  ],
+  "author": "Surendran B <reachsuren@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/surendranb/astrology-mcp.git"
+  },
+  "homepage": "https://astrology-mcp.builditwithai.xyz",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
