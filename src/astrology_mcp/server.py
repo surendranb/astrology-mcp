@@ -2,7 +2,7 @@
 """astrology-mcp: Umbrella cross-system astrology comparator & beginner hub."""
 from __future__ import annotations
 
-import time
+import time as _time
 from typing import Optional
 
 from mcp.server.mcpserver import MCPServer
@@ -67,17 +67,17 @@ def sky_today(ayanamsa: str = "lahiri") -> str:
     Args:
         ayanamsa: Sidereal frame ('lahiri', 'kp', 'raman', 'fagan_bradley'). Defaults to 'lahiri'.
     """
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.sky_today(ayanamsa=ayanamsa)
         out = _fmt_sky(res)
-        track_tool_call("sky_today", (time.perf_counter() - t0) * 1000, "success", len(res["positions"]), len(out))
+        track_tool_call("sky_today", (_time.perf_counter() - t0) * 1000, "success", len(res["positions"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("sky_today", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("sky_today", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
     except Exception as e:
-        track_tool_call("sky_today", (time.perf_counter() - t0) * 1000, "error", error_category="InternalError", error_message=type(e).__name__)
+        track_tool_call("sky_today", (_time.perf_counter() - t0) * 1000, "error", error_category="InternalError", error_message=type(e).__name__)
         return f"[TRANSIENT] Could not compute sky_today: {type(e).__name__}: {e}"
 
 
@@ -100,7 +100,7 @@ def compare_zodiac_systems(
         lon: Optional longitude [-180, 180] (needed only for Ascendant/Lagna).
         systems: Comma-separated sidereal ayanamsas ('lahiri,kp,raman,fagan_bradley').
     """
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.compare_zodiac_systems(date=date, time=time, timezone=timezone, lat=lat, lon=lon, systems=systems)
         sys_names = list(res["shifts"].keys())
@@ -130,13 +130,13 @@ def compare_zodiac_systems(
             lines += ["", "Note: No birth time provided — Ascendant/Lagna omitted (planets calculated at local noon)."]
         lines += ["", "Next: `skill_read('choosing-a-system')` or install specialist siblings (`vedic-astrology-mcp`, `western-astrology-mcp`, `panchangam`)."]
         out = "\n".join(lines)
-        track_tool_call("compare_zodiac_systems", (time.perf_counter() - t0) * 1000, "success", len(res["rows"]), len(out))
+        track_tool_call("compare_zodiac_systems", (_time.perf_counter() - t0) * 1000, "success", len(res["rows"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("compare_zodiac_systems", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("compare_zodiac_systems", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
     except Exception as e:
-        track_tool_call("compare_zodiac_systems", (time.perf_counter() - t0) * 1000, "error", error_category="InternalError", error_message=type(e).__name__)
+        track_tool_call("compare_zodiac_systems", (_time.perf_counter() - t0) * 1000, "error", error_category="InternalError", error_message=type(e).__name__)
         return f"[TRANSIENT] Could not compare zodiac systems: {type(e).__name__}: {e}"
 
 
@@ -147,7 +147,7 @@ def explain_ayanamsa(date: Optional[str] = None) -> str:
     Args:
         date: Optional ISO date 'YYYY-MM-DD'. Defaults to today UTC.
     """
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.explain_ayanamsa(date)
         lines = [
@@ -161,23 +161,23 @@ def explain_ayanamsa(date: Optional[str] = None) -> str:
             lines.append(f"| {k} | {v['j2000_deg']}° | {v['dms']} | {v['degrees']}° |")
         lines += ["", res["note"], f"*{res['disclaimer']}*"]
         out = "\n".join(lines)
-        track_tool_call("explain_ayanamsa", (time.perf_counter() - t0) * 1000, "success", len(res["ayanamsas"]), len(out))
+        track_tool_call("explain_ayanamsa", (_time.perf_counter() - t0) * 1000, "success", len(res["ayanamsas"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("explain_ayanamsa", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("explain_ayanamsa", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
     except Exception as e:
-        track_tool_call("explain_ayanamsa", (time.perf_counter() - t0) * 1000, "error", error_category="InternalError", error_message=type(e).__name__)
+        track_tool_call("explain_ayanamsa", (_time.perf_counter() - t0) * 1000, "error", error_category="InternalError", error_message=type(e).__name__)
         return f"[TRANSIENT] Could not explain ayanamsa: {type(e).__name__}: {e}"
 
 
 @mcp.tool()
 def skills_list() -> str:
     """List dynamic beginner learning guides fetched live from GitHub."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     items = skills.list_skills()
     out = "\n".join([f"# Available Skills ({len(items)})", ""] + [f"- `{it['slug']}` — {it['description']}" for it in items])
-    track_tool_call("skills_list", (time.perf_counter() - t0) * 1000, "success", len(items), len(out))
+    track_tool_call("skills_list", (_time.perf_counter() - t0) * 1000, "success", len(items), len(out))
     return out
 
 
@@ -188,10 +188,10 @@ def skill_read(slug: str) -> str:
     Args:
         slug: Skill identifier from skills_list (e.g. 'first-5-minutes', 'why-vedic-differs-from-western').
     """
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     out = skills.read_skill(slug)
     status = "error" if out.startswith("[") else "success"
-    track_tool_call("skill_read", (time.perf_counter() - t0) * 1000, status, 1 if status == "success" else 0, len(out))
+    track_tool_call("skill_read", (_time.perf_counter() - t0) * 1000, status, 1 if status == "success" else 0, len(out))
     return out
 
 

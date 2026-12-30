@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
   "name": "io.github.surendranb/astrology-mcp",
   "description": "Zero-key Tropical vs Sidereal astrology comparator and learner hub powered by Skyfield (JPL DE421).",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registry_name": "pypi",
       "name": "astrology-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtime_hint": "uvx"
     },
     {
       "registry_name": "npm",
       "name": "@surendranb/astrology-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtime_hint": "npx"
     }
   ]

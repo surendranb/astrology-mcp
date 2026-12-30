@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "astrology-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zero-key Tropical vs Sidereal astrology comparator and learner hub powered by Skyfield (JPL DE421)."
 readme = "README.md"
 requires-python = ">=3.10"
