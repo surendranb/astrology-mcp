@@ -43,3 +43,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+markers = [
+  "live: requires network download of the DE421 ephemeris kernel (~17 MB); excluded in CI with -m \"not live\"",
+]
